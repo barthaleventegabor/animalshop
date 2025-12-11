@@ -1,1 +1,44 @@
-<p>animal-list works!</p>
+
+
+<div class="container">
+    <div class="row my-2">
+
+        <div class="col">
+            <input type="text" class="form-control" [(ngModel)]="newAnimal.name" placeholder="Név" aria-label="Username" aria-describedby="basic-addon1" />
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" [(ngModel)]="newAnimal.type" placeholder="Típus" aria-label="Username" aria-describedby="basic-addon1" />
+        </div>
+        <div class="col">
+            <input type="number" class="form-control" [(ngModel)]="newAnimal.price" placeholder="Ár" aria-label="Username" aria-describedby="basic-addon1" />
+        </div>
+        <div class="col">
+            <button class="btn btn-primary" (click)="postAnimal()">Hozzáad</button>
+        </div>
+    </div>
+
+    @if(!loading() && allatok().length>0) {
+        @for(allat of allatok(); track allat.id) {
+            <div class="row my-2">
+                <div class="col">{{ allat.id }}</div>
+                <div class="col">
+                    <input type="text" class="form-control" [(ngModel)]="allat.name" aria-label="Username" aria-describedby="basic-addon1" />
+                </div>
+                <div class="col">
+                    <input type="text" class="form-control" [(ngModel)]="allat.type" aria-label="Username" aria-describedby="basic-addon1" />
+                </div>
+                <div class="col">
+                    <input type="number" class="form-control" [(ngModel)]="allat.price" aria-label="Username" aria-describedby="basic-addon1" />
+                </div>
+                <div class="col">
+                    <button class="btn btn-primary" (click)="putAnimal(allat)">Módosít</button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-danger" (click)="deleteAnimal(allat)">Törlés</button>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+
